@@ -10,13 +10,13 @@
   let mode = 'login';
   let auth;
   let busy = false;
-  const titles = {login:'Đăng nhập', signup:'Tạo tài khoản', forgot:'Gửi liên kết khôi phục',
+  const titles = {login:'Đăng nhập', signup:'Tạo tài khoản',
     reset:'Lưu mật khẩu mới', consent:'Tiếp tục', logout:'Đăng xuất'};
   function setMode(next) {
     mode = next;
     setNightMode(false);
     password.value = '';
-    const needsEmail = ['login','signup','forgot'].includes(mode);
+    const needsEmail = ['login','signup'].includes(mode);
     const needsPassword = ['login','signup','reset'].includes(mode);
     email.disabled = !needsEmail;
     password.disabled = !needsPassword;
@@ -71,10 +71,7 @@
         const data = value(await auth.oauth.approveAuthorization(authorizationId, {skipBrowserRedirect:true}));
         return location.replace(data.redirect_url);
       }
-      if (mode === 'forgot') {
-        value(await auth.resetPasswordForEmail(credentials.email, {redirectTo:location.origin+'/login?mode=reset'}));
-        statusMessage.textContent = 'Kiểm tra email để mở liên kết khôi phục.';
-      } else if (mode === 'reset') {
+      if (mode === 'reset') {
         value(await auth.updateUser({password:credentials.password}));
         await continueSession(value(await auth.getSession()).session);
       } else if (mode === 'signup') {
@@ -95,7 +92,9 @@
     });
     setMode(mode === 'login' ? 'signup' : 'login');
   };
-  el('forgot-password').onclick = () => { if (!busy) setMode('forgot'); };
+  el('forgot-password').onclick = () => {
+    if (!busy) statusMessage.textContent = 'Vui lòng liên hệ admin qua email dngduong@gmail.com để được cấp lại mật khẩu.';
+  };
   await run(async () => {
     const cfg = document.body.dataset;
     auth = supabase.createClient(cfg.url,cfg.key).auth;
