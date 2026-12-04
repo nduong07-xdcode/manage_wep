@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="vi">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Đăng nhập · ML Studio</title>
+    <link rel="stylesheet" href="/static/login/style.css" />
+    <script src="/static/login/script.js" defer></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
+    <script defer src="/static/login/auth.js"></script>
+  </head>
+
+  <body data-url="{{ auth_url }}" data-key="{{ public_key }}">
+
+    <div class="landscape-scene page-landscape" aria-hidden="true">
+      <img class="scene-land scene-day" src="/static/login/images/background-day.svg" alt="" />
+      <img class="scene-land scene-night" src="/static/login/images/background-night.svg" alt="" />
+    </div>
+
+    <main class="login-card" aria-labelledby="login-title">
+
+      <section class="scene-panel" aria-labelledby="welcome-title">
+        <div class="landscape-scene" aria-hidden="true">
+          <div class="scene-sky-objects">
+            <div class="scene-sun"></div>
+            <div class="scene-moon"></div>
+          </div>
+          <img class="scene-land scene-day" src="/static/login/images/panel-day.svg" alt="" />
+          <img class="scene-land scene-night" src="/static/login/images/panel-night.svg" alt="" />
+        </div>
+        <div class="scene-copy">
+          <h2 id="welcome-title">ML Studio</h2>
+          <p>Đăng nhập để mở các dự án và sử dụng các công cụ học máy.</p>
+        </div>
+      </section>
+
+      <section class="form-panel">
+        <form class="login-form" id="login-form" method="post">
+          
+          <h1 id="login-title">Đăng nhập</h1>
+
+          <div class="field">
+            <label class="sr-only" for="email">Email</label>
+            <input id="email"  type="email" placeholder="Email" autocomplete="username" required />
+
+            <!--owl-->
+            <div class="email-owl" id="email-owl" aria-hidden="true">
+              <div class="owl-art">
+                <img src="/static/login/images/owl-perch.svg" alt="" />
+                <div class="owl-breath">
+                  <img src="/static/login/images/owl-body.svg" alt="" />
+                  <div class="owl-head">
+                    <img src="/static/login/images/owl-head.svg" alt="" />
+                    <div class="owl-eyes">
+                      <img src="/static/login/images/owl-eyes.svg" alt="" />
+                      <div class="owl-gaze"><img src="/static/login/images/owl-gaze.svg" alt="" /></div>
+                    </div>
+                  </div>
+                </div>
+              </div>    
+            </div>
+            <!--end owl-->
+            
+          </div>
+
+          <div class="field password">
+            <label class="sr-only" for="password">Mật khẩu</label>
+            <input id="password"  type="password" placeholder="Mật khẩu" autocomplete="current-password" required />
+            <button class="eye" id="show-password" type="button" aria-label="Soi mật khẩu bằng đèn pin" aria-pressed="false" aria-controls="password">
+              <img src="/static/login/images/icon-eye.svg" alt="" width="18" height="18" />
+            </button>
+          </div>
+
+          <button class="text-action forgot" id="forgot-password" type="button">Quên mật khẩu?</button>
+          <button class="submit" type="submit">Đăng nhập <img src="/static/login/images/icon-arrow.svg" alt="" width="17" height="17" /></button>
+          <p class="signup-row"><span id="switch-label">Chưa có tài khoản?</span> <button class="text-action" id="signup" type="button">Đăng ký</button></p>
+          <p class="status" id="status" role="status" aria-live="polite"></p>
+
+        </form>
+      </section>
+
+    </main>
+
+    <div class="flash-beam" id="flash-beam" aria-hidden="true"></div>
+    <div class="password-reveal" id="password-reveal" aria-hidden="true"><span id="reveal-text"></span></div>
+    <div class="flashlight" id="flashlight" aria-hidden="true"><img src="/static/login/images/flashlight.svg" alt="" width="33" height="33" /></div>
+  
+  </body>
+
+</html>

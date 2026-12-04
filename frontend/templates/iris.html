@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phân loại hoa Iris · ML Studio</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}">
+  <script defer src="{{ url_for('static', path='iris.js') }}"></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <a class="brand" href="/"><span aria-hidden="true" class="mark">✿</span> ML Studio</a>
+    <nav><a href="/#projects">Các dự án</a></nav>
+  </div></header>
+  <main class="hero"><div class="wrap split">
+    <div class="intro">
+      <h1>Phân loại<br><em>hoa Iris</em></h1>
+      <p>Nhập kích thước đài hoa và cánh hoa theo centimet. Mô hình SVM sẽ dự đoán một trong ba loài Setosa, Versicolor hoặc Virginica.</p>
+      <img class="iris-photo" src="{{ url_for('static', path='iris.jpg') }}" alt="Hoa Iris versicolor">
+    </div>
+    <form id="prediction" action="{{ url_for('iris_api:predict') }}" class="iris-form">
+      <h2>Số đo của hoa</h2>
+      <p>Bạn có thể thử ngay với số đo mẫu bên dưới.</p>
+      {% for key, label, example in [
+        ('sepal_length','Chiều dài đài hoa',5.1), ('sepal_width','Chiều rộng đài hoa',3.5),
+        ('petal_length','Chiều dài cánh hoa',1.4), ('petal_width','Chiều rộng cánh hoa',0.2)] %}
+      <label>{{ label }} (cm)
+        <input type="number" name="{{ key }}" value="{{ example }}" min="0" step="any" required>
+      </label>
+      {% endfor %}
+      <button class="button" type="submit">Dự đoán loài hoa</button>
+      <output aria-live="polite"></output>
+    </form>
+  </div></main>
+  <footer class="wrap">Ảnh Iris của <a href="https://commons.wikimedia.org/wiki/File:Iris_versicolor_3.jpg">Dlanglois</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></footer>
+</body>
+</html>

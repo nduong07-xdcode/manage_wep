@@ -1,0 +1,38 @@
+{
+  "projects": [
+    {
+      "code": "DA1",
+      "name": "SVM-IRIS-WEP",
+      "description": "Dự đoán loài hoa Iris bằng mô hình SVM.",
+      "status": "Đang phát triển",
+      "url": ""
+    },
+    {
+      "code": "DA2",
+      "name": "Breast Cancer SVM Studio",
+      "description": "Phân loại mẫu mô vú bằng mô hình SVM trên bộ dữ liệu Wisconsin.",
+      "status": "Chưa có liên kết",
+      "url": ""
+    },
+    {
+      "code": "DA3",
+      "name": "",
+      "description": "",
+      "status": "Chưa cập nhật",
+      "url": ""
+    },
+    {
+      "code": "DA4",
+      "name": "",
+      "description": "",
+      "status": "Chưa cập nhật",
+      "url": ""
+    }
+  ],
+  "profile": {
+    "name": "",
+    "bio": "Mình dùng trang này để chia sẻ các đồ án học máy, từ bài toán ban đầu đến ứng dụng thực tế.",
+    "email": "",
+    "github": ""
+  }
+}

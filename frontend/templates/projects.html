@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ML Studio · Đồ án học máy</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}">
+</head>
+<body>
+  <header><div class="wrap bar">
+    <a class="brand" href="#home"><span aria-hidden="true" class="mark">✿</span> ML Studio</a>
+    <nav aria-label="Điều hướng chính"><a href="#home">Trang chủ</a><a href="#projects">Dự án</a><a href="#about">About Me</a><a href="/login?mode=logout">Đăng xuất</a></nav>
+  </div></header>
+  <main>
+    <section id="home" class="hero"><div class="wrap split">
+      <div class="intro">
+        <h1>Khám phá các<br>ứng dụng <em>học máy</em></h1>
+        <p>Nơi mình tập hợp bốn đồ án học máy. Khám phá bài toán của từng dự án và mở ứng dụng để trải nghiệm.</p>
+        <a class="button" href="#projects">Xem các dự án</a>
+      </div>
+      <figure>
+        <img src="{{ url_for('static', path='iris.jpg') }}" alt="Hoa Iris versicolor với những cánh tím và vệt vàng ở tâm">
+        <figcaption><div><strong>Phân loại hoa Iris</strong><small>{{ featured.name }}</small></div><span class="tag">SVM</span></figcaption>
+      </figure>
+    </div></section>
+    <section id="projects" class="wrap section">
+      <h2>Các dự án</h2>
+      <div class="grid">{% for project in projects %}
+        <article><span class="code">{{ project.code }}</span>
+          {% if project.name %}<h3>{{ project.name }}</h3><p>{{ project.description }}</p>{% else %}<h3>Dự án đang cập nhật</h3>{% endif %}
+          <div class="action">{% if project.url %}<a href="{{ project.url }}" target="_blank" rel="noopener noreferrer">Mở ứng dụng<span class="sr"> {{ project.code }}</span></a>{% else %}<span>{{ project.status }}</span>{% endif %}</div>
+        </article>{% endfor %}
+      </div>
+    </section>
+    <section id="about"><div class="wrap about">
+      <div><h2>About Me</h2>{% if profile.name %}<h3>{{ profile.name }}</h3>{% endif %}<p>{{ profile.bio }}</p></div>
+      <div><h3>Liên hệ</h3>
+        {% if profile.email %}<p><a href="mailto:{{ profile.email }}">{{ profile.email }}</a></p>{% endif %}
+        {% if profile.github %}<p><a href="{{ profile.github }}">GitHub</a></p>{% endif %}
+        {% if not profile.email and not profile.github %}<p>Thông tin liên hệ đang được cập nhật.</p>{% endif %}
+      </div>
+    </div></section>
+  </main>
+  <footer class="wrap">Ảnh Iris của <a href="https://commons.wikimedia.org/wiki/File:Iris_versicolor_3.jpg">Dlanglois</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></footer>
+</body>
+</html>

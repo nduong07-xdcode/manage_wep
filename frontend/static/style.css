@@ -1,0 +1,70 @@
+:root {
+  --ink: #392835;
+  --muted: #6d5863;
+  --rose: #903e60;
+  --line: #ead9e0;
+  color: var(--ink);
+  font-family: "Segoe UI", sans-serif;
+  scroll-behavior: smooth;
+}
+* { box-sizing: border-box; }
+body, figure, h1, h2, h3, p { margin: 0; }
+body { background: #fffcfd; }
+.wrap { width: min(1120px, 89%); margin-inline: auto; }
+header { background: white; border-bottom: 1px solid var(--line); }
+.bar, nav, .brand, figcaption { display: flex; align-items: center; }
+.bar, figcaption { justify-content: space-between; }
+.bar { min-height: 76px; gap: 1rem; }
+.brand { gap: .65rem; font-weight: 700; font-size: 1.22rem; }
+.mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; background: #f8dfeb; color: var(--rose); }
+nav { gap: clamp(.75rem, 3vw, 2rem); font-size: .95rem; }
+a { color: var(--rose); text-underline-offset: .2em; }
+header a { text-decoration: none; color: var(--ink); }
+nav a:hover { color: var(--rose); text-decoration: underline; }
+a:focus-visible { outline: 3px solid var(--rose); outline-offset: 4px; }
+.hero { background: linear-gradient(115deg, #fbe7ef, #fff8fb 68%, #f9e8ee); }
+.split { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 6%; padding-block: clamp(3rem, 6vw, 5rem); }
+h1, h2 { font-family: Georgia, serif; font-weight: 500; }
+h1 { font-size: clamp(2.65rem, 5vw, 4.9rem); line-height: 1.1; letter-spacing: -.045em; }
+em { color: var(--rose); }
+p { line-height: 1.65; color: var(--muted); }
+.intro p { margin-block: 1.35rem 1.65rem; max-width: 44ch; font-size: 1.06rem; }
+.button { display: inline-block; background: var(--rose); color: white; padding: .85rem 1.35rem; border-radius: 9px; font-weight: 600; text-decoration: none; transition: background .18s; }
+.button:hover { background: #75314e; }
+figure { background: white; border: 1px solid var(--line); padding: .65rem; border-radius: 22px; box-shadow: 0 14px 38px #63314712; }
+figure img { display: block; width: 100%; aspect-ratio: 1.8; object-fit: cover; border-radius: 14px; }
+figcaption { padding: 1rem .55rem .45rem; gap: 1rem; }
+figcaption strong { font-size: 1.2rem; }
+small { display: block; margin-top: .2rem; color: var(--muted); }
+.tag, .code { font-size: .86rem; font-weight: 650; color: var(--rose); }
+.tag { background: #faeaf0; padding: .32rem .75rem; border-radius: 2rem; }
+.section { padding-block: 3.5rem 4rem; }
+h2 { font-size: clamp(2rem, 3.4vw, 3rem); letter-spacing: -.035em; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1.5rem; }
+article { display: flex; flex-direction: column; padding: 1.5rem; background: white; border: 1px solid var(--line); border-radius: 15px; transition: transform .18s, border-color .18s; }
+article:hover, article:focus-within { transform: translateY(-2px); border-color: #cd99af; }
+h3 { font-size: 1.18rem; }
+article h3 { margin-block: .65rem .35rem; }
+.action { margin-top: auto; padding-top: 1rem; color: var(--muted); font-size: .9rem; }
+#about { background: #faedf2; }
+.about { display: grid; grid-template-columns: 1.5fr 1fr; gap: 12%; padding-block: 3rem; align-items: center; }
+.about p { margin-top: .6rem; max-width: 55ch; }
+footer { padding-block: 1rem; color: var(--muted); font-size: .82rem; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 700px) {
+  .split, .grid, .about { grid-template-columns: 1fr; }
+  .split, .about { gap: 1.8rem; }
+  .bar { flex-wrap: wrap; padding-block: .8rem; }
+  .brand { font-size: 1rem; }
+  nav { font-size: .875rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto; }
+  *, article:hover, article:focus-within { transition: none; transform: none; }
+}
+.iris-photo { width: min(100%, 25rem); border-radius: 14px; aspect-ratio: 2; object-fit: cover; }
+.iris-form { display: grid; gap: .9rem; background: white; padding: clamp(1.25rem, 3vw, 2.25rem); border: 1px solid var(--line); border-radius: 20px; }
+.iris-form label { display: grid; gap: .3rem; font-weight: 600; }
+.iris-form input { font: inherit; padding: .65rem; border-radius: 8px; border: 1px solid #bca9b2; width: 100%; }
+.iris-form button { border: none; font: inherit; font-weight: 600; cursor: pointer; }
+.iris-form output:not(:empty) { padding: .8rem; border-radius: 8px; background: #faedf2; color: var(--rose); }
